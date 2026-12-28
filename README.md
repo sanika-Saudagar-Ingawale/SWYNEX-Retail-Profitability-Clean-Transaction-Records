@@ -1,4 +1,4 @@
-# Retail Profitability – Task 1: Clean Transaction Records
+# Swynex NE - Retail Profitability – Task 1: Clean Transaction Records
 
 ## Scope and source
 - Project is a simulated/fictitious retail practice case.
