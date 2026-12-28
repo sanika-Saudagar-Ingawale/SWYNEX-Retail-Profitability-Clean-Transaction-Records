@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Process supplied file; remove exact duplicates; quarantine invalid dates/missing prices; accept remainder.,PASS: 525 input rows -> 25 exact duplicates removed -> 17 quarantined -> 483 accepted.,PASS,retail-sales-clean.csv has 483 rows; exact-duplicates-removed.csv has 25; quarantined-records.csv has 17.
+T02,Missing or empty input,Reject empty input with a clear ValueError; do not create a misleading empty clean file.,PASS: raised ValueError: Input is empty; provide transaction records.,PASS,Automated validation call using an empty DataFrame with the required columns.
+T03,Constraint violation,Quarantine a record with negative unit_price and label the reason.,PASS: synthetic negative unit_price was quarantined; reason=negative_unit_price.,PASS,Synthetic test record SYNTH-NEG-PRICE; no synthetic row added to the production clean output.

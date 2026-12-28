@@ -1,0 +1,15 @@
+metric,count,decision_or_evidence
+Input records,525,Count rows in supplied retail-sales-raw.csv
+Exact duplicate rows removed,25,Removed exact full-row duplicates; retained first occurrence
+Records after exact deduplication,500,Input records minus exact duplicate rows
+Invalid dates after deduplication,10,Strict YYYY-MM-DD parsing; invalid values quarantined
+Missing unit_price after deduplication,8,Missing prices quarantined; no price imputation
+Negative unit_price,0,Constraint check; none expected in supplied input
+Non-positive/missing quantity,0,Constraint check; quantity must be greater than zero
+Missing/negative unit_cost,0,Constraint check; cost must be present and non-negative
+"returned outside {0,1}",0,Constraint check for binary return flag
+Quarantined unique records,17,Unique records with one or more validation issues
+Accepted clean records,483,Records remaining after deduplication and quarantine
+Category labels normalized,9,Trimmed whitespace and standardized title case on accepted and quarantined working records
+Returned accepted records,39,Retained; line_revenue set to 0 for returned transactions
+Non-returned accepted records,444,line_revenue = quantity × unit_price
